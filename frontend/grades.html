@@ -4,98 +4,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMS - Grades</title>
+    <title>Grades Management | Student Management System</title>
 
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #ffffff;
-            color: #000000;
+            margin: 0;
             font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #333;
         }
 
         .grades-page {
-            padding: 20px;
-            max-width: 1200px;
-            margin: auto;
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
         }
 
-        .grades-page .card {
-            background: #ffffff;
-            border: 1px solid #cccccc;
-            padding: 18px;
-            margin-bottom: 20px;
-            border-radius: 0;
-            box-shadow: none;
-        }
-
+        /* Page Heading */
         .page-header {
+            background: #1e5b99;
+            color: white;
+            padding: 25px;
+            border-radius: 6px;
+            margin-bottom: 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
             flex-wrap: wrap;
-            margin-bottom: 25px;
-            border-bottom: 1px solid #cccccc;
-            padding-bottom: 15px;
-        }
-
-        h2, h3, p, label {
-            color: #000000;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 15px;
-            margin-bottom: 20px;
         }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .page-header h2 {
+            color: white;
+            font-size: 25px;
+            margin: 0 0 8px;
         }
 
-        .form-label {
+        .page-header p {
+            color: #e5efff;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: white;
+            color: #1e5b99;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
             font-size: 14px;
             font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e5efff;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border: 1px solid #dce3ec;
+            border-radius: 6px;
+            border-top: 3px solid #1e5b99;
+            min-width: 0;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 0 0 12px;
+        }
+
+        .stat-card h3 {
+            color: #1e5b99;
+            font-size: 21px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* Main Sections */
+        .grades-section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid #dce3ec;
+            border-radius: 6px;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h3,
+        .sheet-header h3 {
+            color: #1e5b99;
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .section-heading p,
+        .sheet-header p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Course and Assessment Selection */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
         }
 
         .form-control {
             width: 100%;
-            box-sizing: border-box;
-            min-height: 40px;
-            padding: 9px;
-            border: 1px solid #999999;
-            border-radius: 0;
-            background: #ffffff;
-            color: #000000;
+            height: 43px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: white;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1e5b99;
         }
 
         .form-control:disabled {
-            background: #eeeeee;
+            background: #f1f5f9;
             cursor: not-allowed;
         }
 
-        button, .btn {
+        /* Grade Sheet Heading */
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 15px;
+        }
+
+        #gradeStudentCount {
             display: inline-block;
-            padding: 9px 15px;
-            background: #ffffff;
-            color: #000000;
-            border: 1px solid #000000;
-            border-radius: 0;
-            text-decoration: none;
-            cursor: pointer;
+            padding: 9px 14px;
+            background: #e5efff;
+            color: #1e5b99;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        button:hover, .btn:hover {
-            background: #eeeeee;
-        }
-
+        /* Grade Table */
         #gradeEntryTable {
             width: 100%;
             overflow-x: auto;
@@ -103,47 +194,108 @@
 
         #gradeEntryTable table {
             width: 100%;
+            min-width: 650px;
             border-collapse: collapse;
-            min-width: 600px;
-        }
-
-        #gradeEntryTable th,
-        #gradeEntryTable td {
-            padding: 12px;
-            text-align: left;
-            border: 1px solid #cccccc;
-            color: #000000;
         }
 
         #gradeEntryTable th {
-            background: #eeeeee;
-            font-weight: bold;
+            background: #1e5b99;
+            color: white;
+            padding: 13px;
+            text-align: left;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        #gradeEntryTable td {
+            padding: 12px 13px;
+            border-bottom: 1px solid #e5eaf0;
+            color: #444;
+            font-size: 14px;
+        }
+
+        #gradeEntryTable tr:hover td {
+            background: #f1f6fc;
         }
 
         #gradeEntryTable input,
         #gradeEntryTable select {
-            padding: 7px;
-            border: 1px solid #999999;
-            background: #ffffff;
-            color: #000000;
-            max-width: 100%;
+            width: 100%;
+            min-width: 80px;
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: white;
         }
 
+        #gradeEntryTable input:focus,
+        #gradeEntryTable select:focus {
+            outline: none;
+            border-color: #1e5b99;
+        }
+
+        /* Empty State */
         .grade-sheet-empty {
             text-align: center;
-            padding: 35px 20px;
+            padding: 40px 20px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .grade-sheet-empty h3 {
+            color: #1e5b99;
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .grade-sheet-empty p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 600px) {
             .grades-page {
-                padding: 12px;
-            }
-
-            .grades-page .card {
-                padding: 12px;
+                margin: 15px auto;
+                padding: 0 12px;
             }
 
             .page-header {
+                padding: 20px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .page-header h2 {
+                font-size: 22px;
+            }
+
+            .page-header .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .stats,
+            .selection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grades-section {
+                padding: 15px;
+            }
+
+            .sheet-header {
                 align-items: flex-start;
                 flex-direction: column;
             }
@@ -155,54 +307,56 @@
 
 <main class="grades-page">
 
-    <!-- Page Header -->
-    <div class="page-header">
+    <!-- Page Heading -->
+    <header class="page-header">
+
         <div>
-            <h2>Grades</h2>
-            <p>Enter, manage and review student assessment grades</p>
+            <h2>Grades Management</h2>
+            <p>
+                Enter, manage and review student assessment grades.
+            </p>
         </div>
 
         <a href="dashboard.html" class="btn">
             Back to Dashboard
         </a>
-    </div>
+
+    </header>
 
     <!-- Grade Statistics -->
-    <div class="stats">
+    <section class="stats">
 
-        <div class="card">
+        <div class="stat-card">
             <p>Selected Course</p>
             <h3 id="gradeSelectedCourse">—</h3>
         </div>
 
-        <div class="card">
+        <div class="stat-card">
             <p>Selected Assessment</p>
             <h3 id="gradeSelectedAssessment">—</h3>
         </div>
 
-        <div class="card">
+        <div class="stat-card">
             <p>Grade Sheet Status</p>
             <h3 id="gradeSheetStatus">Not loaded</h3>
         </div>
 
-    </div>
+    </section>
 
     <!-- Grade Entry -->
-    <section class="card">
+    <section class="grades-section">
 
-        <div style="margin-bottom: 20px;">
+        <div class="section-heading">
             <h3>Grade Entry</h3>
-            <p>Select a course and assessment to load the student grade sheet.</p>
+            <p>
+                Select a course and assessment to load the student grade sheet.
+            </p>
         </div>
 
-        <div style="display:grid;
-                    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-                    gap:15px;">
+        <div class="selection-grid">
 
             <div class="form-group">
-                <label for="gradeCourse" class="form-label">
-                    Select Course
-                </label>
+                <label for="gradeCourse">Select Course</label>
 
                 <select id="gradeCourse" class="form-control">
                     <option value="">Loading courses...</option>
@@ -210,29 +364,29 @@
             </div>
 
             <div class="form-group">
-                <label for="gradeAssessment" class="form-label">
-                    Select Assessment
-                </label>
+                <label for="gradeAssessment">Select Assessment</label>
 
-                <select id="gradeAssessment" class="form-control" disabled>
+                <select
+                    id="gradeAssessment"
+                    class="form-control"
+                    disabled
+                >
                     <option value="">Select a course first</option>
                 </select>
             </div>
 
         </div>
+
     </section>
 
-    <!-- Student Grade Sheet -->
-    <div style="display:flex;
-                justify-content:space-between;
-                align-items:center;
-                gap:10px;
-                flex-wrap:wrap;
-                margin-bottom:15px;">
+    <!-- Student Grade Sheet Heading -->
+    <div class="sheet-header">
 
         <div>
             <h3>Student Grade Sheet</h3>
-            <p>Student marks and assessment results</p>
+            <p>
+                View and enter student marks and assessment results.
+            </p>
         </div>
 
         <span id="gradeStudentCount">
@@ -242,17 +396,21 @@
     </div>
 
     <!-- Grade Table -->
-    <section class="card">
+    <section class="grades-section">
 
         <div id="gradeEntryTable">
 
             <div class="grade-sheet-empty">
+
+                <div class="empty-icon">📋</div>
+
                 <h3>No Grade Sheet Loaded</h3>
 
                 <p>
                     Select a course and assessment above
-                    to load the grade sheet.
+                    to load the student grade sheet.
                 </p>
+
             </div>
 
         </div>
@@ -261,6 +419,7 @@
 
 </main>
 
+<!-- JavaScript -->
 <script src="js/api.js"></script>
 <script src="js/grades.js"></script>
 

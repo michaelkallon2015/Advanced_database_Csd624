@@ -10,88 +10,125 @@
     <link rel="stylesheet" href="css/dashboard.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #ffffff;
-            color: #000000;
+            margin: 0;
             font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #333;
         }
 
         .library-page {
-            padding: 20px;
-            max-width: 1200px;
-            margin: auto;
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
         }
 
-        .library-page .page-heading {
+        /* Page Heading */
+        .library-heading {
+            background: #1e5b99;
+            color: white;
+            padding: 25px;
+            border-radius: 6px;
             margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #cccccc;
         }
 
-        .library-page .page-heading h1 {
-            color: #000000;
-            margin-bottom: 8px;
+        .library-heading h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
         }
 
-        .library-page p {
-            color: #000000;
+        .library-heading p {
+            margin: 0;
+            font-size: 14px;
+            color: #e5efff;
         }
 
-        .library-page .card {
-            background: #ffffff;
-            border: 1px solid #cccccc;
-            border-radius: 0;
-            padding: 18px;
-            box-shadow: none;
+        /* Main Sections */
+        .library-section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid #dce3ec;
+            border-radius: 6px;
         }
 
+        .library-section h3 {
+            margin: 0 0 18px;
+            font-size: 18px;
+            color: #1e5b99;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        .library-section p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0 0 15px;
+        }
+
+        /* Search and Filter */
         .library-toolbar {
             display: flex;
-            gap: 15px;
             align-items: end;
+            gap: 15px;
             flex-wrap: wrap;
         }
 
-        .library-toolbar .form-group {
+        .form-group {
             flex: 1;
-            min-width: 180px;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            min-width: 200px;
         }
 
-        .form-label {
+        .form-group label {
+            display: block;
             font-size: 14px;
             font-weight: bold;
-            color: #000000;
+            margin-bottom: 8px;
         }
 
         .form-control {
             width: 100%;
-            box-sizing: border-box;
-            min-height: 40px;
-            padding: 9px;
-            border: 1px solid #999999;
-            border-radius: 0;
-            background: #ffffff;
-            color: #000000;
+            height: 43px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+            background: white;
         }
 
-        button, .btn {
-            padding: 9px 15px;
-            background: #ffffff;
-            color: #000000;
-            border: 1px solid #000000;
-            border-radius: 0;
+        .form-control:focus {
+            outline: none;
+            border-color: #1e5b99;
+        }
+
+        /* Button */
+        button {
+            height: 43px;
+            padding: 0 18px;
+            background: #1e5b99;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
             cursor: pointer;
-            text-decoration: none;
         }
 
-        button:hover, .btn:hover {
-            background: #eeeeee;
+        button:hover {
+            background: #174775;
         }
 
+        /* Library Status */
+        .library-status {
+            margin: 12px 0 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* Catalogue Table */
         .library-table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -99,62 +136,71 @@
 
         .library-table-wrapper table {
             width: 100%;
-            min-width: 600px;
+            min-width: 650px;
             border-collapse: collapse;
         }
 
-        .library-table-wrapper th,
-        .library-table-wrapper td {
-            padding: 12px;
+        .library-table-wrapper th {
+            background: #1e5b99;
+            color: white;
+            padding: 13px;
             text-align: left;
-            border: 1px solid #cccccc;
-            color: #000000;
+            font-size: 14px;
         }
 
-        .library-table-wrapper th {
-            background: #eeeeee;
-            font-weight: bold;
+        .library-table-wrapper td {
+            padding: 12px 13px;
+            border-bottom: 1px solid #e5eaf0;
+            font-size: 14px;
+        }
+
+        .library-table-wrapper tr:hover td {
+            background: #f1f6fc;
         }
 
         .library-table-wrapper input,
         .library-table-wrapper select {
-            padding: 7px;
-            border: 1px solid #999999;
-            background: #ffffff;
-            color: #000000;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
         }
 
+        /* Messages */
         .library-message {
-            padding: 25px;
             text-align: center;
-            color: #000000;
-        }
-
-        .library-error {
-            color: #000000;
-            font-weight: bold;
-        }
-
-        .library-status {
-            margin-top: 12px;
-            color: #000000;
+            padding: 35px 15px;
+            color: #64748b;
             font-size: 14px;
+            line-height: 1.6;
         }
 
+        /* Mobile */
         @media (max-width: 600px) {
             .library-page {
-                padding: 12px;
+                margin: 15px auto;
+                padding: 0 12px;
+            }
+
+            .library-heading {
+                padding: 20px;
+            }
+
+            .library-heading h1 {
+                font-size: 22px;
             }
 
             .library-toolbar {
-                align-items: stretch;
                 flex-direction: column;
+                align-items: stretch;
             }
 
-            .library-toolbar .form-group,
+            .form-group,
             .library-toolbar button {
                 width: 100%;
-                box-sizing: border-box;
+            }
+
+            .library-section {
+                padding: 15px;
             }
         }
     </style>
@@ -165,35 +211,34 @@
 <main class="library-page">
 
     <!-- Page Heading -->
-    <header class="page-heading">
+    <header class="library-heading">
         <h1>Library Management</h1>
         <p>
-            Manage books, search the catalogue and monitor overdue loans.
+            Manage books, search the catalogue
+            and monitor overdue loans.
         </p>
     </header>
 
-    <!-- Search and Filter Section -->
-    <section class="card" style="margin-bottom:20px;">
+    <!-- Search and Filter -->
+    <section class="library-section">
+
+        <h3>Search and Filter Books</h3>
 
         <div class="library-toolbar">
 
             <div class="form-group">
-                <label class="form-label" for="bookSearch">
-                    Search Books
-                </label>
+                <label for="bookSearch">Search Books</label>
 
                 <input
                     type="search"
                     id="bookSearch"
                     class="form-control"
-                    placeholder="Title, author, or ISBN..."
+                    placeholder="Enter title, author or ISBN..."
                 >
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="bookCategory">
-                    Category
-                </label>
+                <label for="bookCategory">Category</label>
 
                 <select id="bookCategory" class="form-control">
                     <option value="">All Categories</option>
@@ -203,10 +248,7 @@
                 </select>
             </div>
 
-            <button
-                type="button"
-                id="overdueLoansBtn"
-            >
+            <button type="button" id="overdueLoansBtn">
                 Overdue Loans
             </button>
 
@@ -220,10 +262,14 @@
 
     </section>
 
-    <!-- Books Catalogue -->
-    <section class="card">
+    <!-- Library Catalogue -->
+    <section class="library-section">
 
-        <h3 style="margin-top:0;">Library Catalogue</h3>
+        <h3>Library Catalogue</h3>
+
+        <p>
+            View and manage books available in the library.
+        </p>
 
         <div id="booksTable" class="library-table-wrapper">
 
